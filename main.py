@@ -4,20 +4,14 @@ class UserProcessor:
             print("Access denied")
             return False
 
-        if role == "admin":
-            print("Processing admin: " + name)
-            print("Connecting to database...")
-            print("Saving admin data...")
-            print("Sending welcome email...")
-        elif role == "user":
-            print("Processing user: " + name)
-            print("Connecting to database...")
-            print("Saving user data...")
-            print("Sending welcome email...")
-        else:
+        if role not in ["admin", "user"]:
             print("Unknown role")
             return False
 
+        print("Processing " + role + ": " + name)
+        print("Connecting to database...")
+        print("Saving " + role + " data...")
+        print("Sending welcome email...")
         return True
 
 
